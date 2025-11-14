@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health in Thailand: A Data Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lora', serif;
+        }
+        .chart-container-horizontal {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 350px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .chart-container-vertical {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 350px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .chart-container-donut {
+            position: relative;
+            width: 100%;
+            max-width: 350px;
+            height: 350px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (max-width: 768px) {
+            .chart-container-horizontal,
+            .chart-container-vertical,
+            .chart-container-donut {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-8 text-center">
+            <h1 class="text-3xl md:text-5xl font-bold text-[#5438DC]">Health in Thailand</h1>
+            <p class="text-lg md:text-xl text-gray-600 mt-2">A Data-Driven Look at Disease & Prevention</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#5438DC] mb-4">The Thai Health Landscape: Inpatient Data (2009)</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">Understanding why people are admitted to the hospital is the first step in identifying major health burdens. The data shows a high prevalence of unclear symptoms and chronic conditions, highlighting the importance of diagnostics and lifestyle management.</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold text-center mb-2">Top 5 Disease-Related Admissions</h3>
+                        <div class="chart-container-horizontal">
+                            <canvas id="inpatientDiseasesChart"></canvas>
+                        </div>
+                        <p class="text-center text-gray-500 mt-4 text-sm">Symptoms found by lab search and high blood pressure are the leading causes, indicating widespread chronic and undiagnosed issues.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-center mb-2">Top 5 Injury-Related Admissions</h3>
+                        <div class="chart-container-horizontal">
+                            <canvas id="inpatientInjuriesChart"></canvas>
+                        </div>
+                        <p class="text-center text-gray-500 mt-4 text-sm">Accidents, particularly those involving motorcycles, are the dominant cause of injury-related hospital stays.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#5438DC] mb-4">Common Outpatient Visits</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">Outpatient data reveals the most frequent health complaints people face. Respiratory diseases are the clear leader, affecting nearly 500 out of every 100,000 people and indicating a significant public health concern.</p>
+                <div class="chart-container-vertical">
+                    <canvas id="outpatientChart"></canvas>
+                </div>
+                <p class="text-center text-gray-500 mt-4 text-sm">Respiratory issues are the most common reason for visiting a public health service station.</p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#5438DC] mb-4">Analyzing Causes of Death</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">While data from 2003-2007 shows Cancer and Accidents as the main causes of death, a significant challenge remains: up to 30% of deaths are filed under an "unknown" category, highlighting a critical gap in health information.</p>
+                <div class="chart-container-donut">
+                    <canvas id="deathCauseChart"></canvas>
+                </div>
+                <p class="text-center text-gray-500 mt-4 text-sm">Up to 30% of all causes of death are incomplete or unknown, complicating targeted health interventions.</p>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#5438DC] mb-4">Deep Dive: Communicable Diseases</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">Communicable diseases like STDs, HIV/AIDS, and Avian Flu remain a major public health challenge. Understanding their transmission and progression is key to prevention. HIV, for example, follows a distinct progression.</p>
+                
+                <h3 class="text-xl font-semibold text-center mb-6">The 4 Stages of HIV Infection</h3>
+                <div class="flex flex-col md:flex-row md:flex-wrap justify-between items-center md:items-start text-center">
+                    
+                    <div class="flex-1 min-w-[200px] p-4 m-2 border-t-4 border-[#34EAFE] rounded shadow">
+                        <div class="text-3xl font-bold text-[#34EAFE]">1</div>
+                        <h4 class="font-bold text-lg mt-2">Beginning of Infection</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed">First 2-3 weeks. Mild, flu-like symptoms (fever, swollen glands) that vanish in 1-2 weeks. Person looks normal.</p>
+                    </div>
+
+                    <div class="text-3xl text-gray-400 my-2 md:my-0 md:mt-16 transform rotate-90 md:rotate-0">→</div>
+
+                    <div class="flex-1 min-w-[200px] p-4 m-2 border-t-4 border-[#FECB5C] rounded shadow">
+                        <div class="text-3xl font-bold text-[#FECB5C]">2</div>
+                        <h4 class="font-bold text-lg mt-2">Latency (No Symptoms)</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed">Person looks healthy but can transmit the virus. This stage can last from 2 months to 10 years.</p>
+                    </div>
+
+                    <div class="text-3xl text-gray-400 my-2 md:my-0 md:mt-16 transform rotate-90 md:rotate-0">→</div>
+                    
+                    <div class="flex-1 min-w-[200px] p-4 m-2 border-t-4 border-[#FE4080] rounded shadow">
+                        <div class="text-3xl font-bold text-[#FE4080]">3</div>
+                        <h4 class="font-bold text-lg mt-2">Infection Showing Symptoms</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed">Symptoms appear, ranging from low-grade (nail fungus) to medium-grade (persistent diarrhea, weight loss, fever).</p>
+                    </div>
+                    
+                    <div class="text-3xl text-gray-400 my-2 md:my-0 md:mt-16 transform rotate-90 md:rotate-0">→</div>
+
+                    <div class="flex-1 min-w-[200px] p-4 m-2 border-t-4 border-red-600 rounded shadow">
+                        <div class="text-3xl font-bold text-red-600">4</div>
+                        <h4 class="font-bold text-lg mt-2">Full-Blown AIDS</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed">Immune system is very weak. Opportunistic diseases (e.g., tuberculosis, severe pneumonia, cancer) take hold.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold text-[#5438DC] mb-4">The Rise of Non-Communicable Diseases (NCDs)</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">Driven by lifestyle factors like poor diet, lack of exercise, and stress, NCDs are a major cause of illness. Hypertension, Diabetes, and Cancer are three of the most significant threats.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="border rounded-lg p-4 bg-gray-50">
+                        <h3 class="text-xl font-bold text-center text-[#FE4080]">Hypertension</h3>
+                        <p class="text-sm text-gray-600 mt-2 leading-relaxed">Also known as high blood pressure (above 140/90). Often has no symptoms, earning it the name "a silent goat of death."</p>
+                        <h4 class="font-semibold mt-4 mb-2">Prevention:</h4>
+                        <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 leading-relaxed">
+                            <li>Annual medical check-ups.</li>
+                            <li>Maintain a healthy body weight.</li>
+                            <li>Manage diet (reduce fat and salt).</li>
+                            <li>Have enough rest and manage stress.</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded-lg p-4 bg-gray-50">
+                        <h3 class="text-xl font-bold text-center text-[#FECB5C]">Diabetes</h3>
+                        <p class="text-sm text-gray-600 mt-2 leading-relaxed">Caused by the body's inability to produce or use insulin, leading to high blood sugar. Often linked to genetics and obesity.</p>
+                        <h4 class="font-semibold mt-4 mb-2">Prevention:</h4>
+                        <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 leading-relaxed">
+                            <li>Eat suitable food portions (avoid sugar, fats).</li>
+                            <li>Eat plenty of vegetables and fruits.</li>
+                            <li>Control weight and exercise regularly.</li>
+                            <li>Avoid risky behaviors (alcohol, steroids).</li>
+                        </ul>
+                    </div>
+                    <div class="border rounded-lg p-4 bg-gray-50">
+                        <h3 class="text-xl font-bold text-center text-[#5438DC]">Cancer</h3>
+                        <p class="text-sm text-gray-600 mt-2 leading-relaxed">A complex disease caused by both internal (genetics, hormones) and external (chemicals, infection, diet) factors.</p>
+                        <h4 class="font-semibold mt-4 mb-2">Prevention:</h4>
+                        <ul class="list-disc list-inside text-sm text-gray-600 space-y-1 leading-relaxed">
+                            <li>Eat nutritious food (avoid alcohol/smoking).</li>
+                            <li>Exercise regularly and get enough rest.</li>
+                            <li>Have an annual medical check-up.</li>
+                            <li>Observe your body for alarming signs.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-gradient-to-r from-[#5438DC] to-[#34EAFE] rounded-lg shadow-md p-6 text-white">
+                <h2 class="text-2xl font-bold mb-4">How to Eat for Prevention</h2>
+                <p class="mb-6 opacity-90 leading-relaxed">A healthy diet is one of the most powerful tools for preventing disease. Here are eight key habits to build a foundation for good health.</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white/20 p-4 rounded-lg text-center backdrop-blur-sm">
+                        <div class="text-4xl">🍳</div>
+                        <h4 class="font-semibold mt-2">Eat Breakfast</h4>
+                        <p class="text-xs opacity-90 leading-relaxed">Powers the body and brain, helps prevent diabetes and obesity.</p>
+                    </div>
+                    <div class="bg-white/20 p-4 rounded-lg text-center backdrop-blur-sm">
+                        <div class="text-4xl">💧</div>
+                        <h4 class="font-semibold mt-2">Drink Water</h4>
+                        <p class="text-xs opacity-90 leading-relaxed">Moistens cells, balances excretion, and helps eliminate waste fat.</p>
+                    </div>
+                    <div class="bg-white/20 p-4 rounded-lg text-center backdrop-blur-sm">
+                        <div class="text-4xl">🐟</div>
+                        <h4 class="font-semibold mt-2">Eat Fish</h4>
+                        <p class="text-xs opacity-90 leading-relaxed">Provides Omega-3s and protein to control heartbeat and nourish brain cells.</p>
+                    </div>
+                    <div class="bg-white/20 p-4 rounded-lg text-center backdrop-blur-sm">
+                        <div class="text-4xl">🥕</div>
+                        <h4 class="font-semibold mt-2">Eat Colorful Veggies</h4>
+                        <p class="text-xs opacity-90 leading-relaxed">Different colors provide different anti-cancer and protective substances.</p>
+                    </div>
+                    <div class="bg-white/20 p-4 rounded-lg text-center backdrop-blur-sm">
+                        <div class="text-4xl">🫒</div>
+                        <h4 class="font-semibold mt-2">Use Vegetable Oil</h4>
+                        <p class="text-xs opacity-90 leading-relaxed">Provides good saturated fat and helps decrease fat in the blood.</p>
+                    </div>
+                    <div class="bg-white/20 p-4 rounded-lg text-center backdrop-blur-sm">
+                        <div class="text-4xl">🦴</div>
+                        <h4 class="font-semibold mt-2">Strengthen Bones</h4>
+                        <p class="text-xs opacity-90 leading-relaxed">Consume calcium from milk, small fish, tofu, and green leafy vegetables.</p>
+                    </div>
+                    <div class="bg-white/20 p-4 rounded-lg text-center backdrop-blur-sm">
+                        <div class="text-4xl">🌾</div>
+                        <h4 class="font-semibold mt-2">Eat Grains</h4>
+                        <p class="text-xs opacity-90 leading-relaxed">Provide fiber, which can reduce cholesterol and balance glucose levels.</p>
+_                    </div>
+                    <div class="bg-white/20 p-4 rounded-lg text-center backdrop-blur-sm">
+                        <div class="text-4xl">🌱</div>
+                        <h4 class="font-semibold mt-2">Eat Beans</h4>
+                        <p class="text-xs opacity-90 leading-relaxed">Packed with protein, vitamins, and various minerals. Eat 2 spoonfuls daily.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center p-6 text-gray-500 text-sm mt-8">
+        Data sourced from the Bureau of Policy and Strategy, Ministry of Public Health (via provided study materials).
+    </footer>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const primaryColor = '#5438DC';
+            const color1 = '#34EAFE';
+            const color2 = '#FE4080';
+            const color3 = '#FECB5C';
+            const color4 = '#90D76B';
+            const grayColor = '#9CA3AF';
+            const textColor = '#1F2937';
+
+            Chart.defaults.color = textColor;
+            Chart.defaults.font.family = "'Lora', serif";
+
+            function wrapLabel(str, max = 16) {
+                if (str.length <= max) {
+                    return str;
+                }
+                const words = str.split(' ');
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + ' ' + word).trim().length > max) {
+                        if (currentLine.length > 0) {
+                            lines.push(currentLine.trim());
+                        }
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                }
+                if (currentLine.length > 0) {
+                    lines.push(currentLine.trim());
+                }
+                return lines;
+            }
+
+            const tooltipTitleCallback = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                } else {
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    legend: {
+                        display: false
+                    }
+                }
+            };
+
+            const inpatientDiseasesCtx = document.getElementById('inpatientDiseasesChart').getContext('2d');
+            new Chart(inpatientDiseasesCtx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'Symptoms (lab search)', 
+                        'High Blood Pressure', 
+                        'Complication during pregnancy', 
+                        'Blood disease/immune system', 
+                        'Abnormality (endocrine/nutrition)'
+                    ].map(label => wrapLabel(label, 25)),
+                    datasets: [{
+                        label: 'Cases per 100,000 people',
+                        data: [983, 961, 946, 645, 612],
+                        backgroundColor: [color1, color2, color3, primaryColor, color4],
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                display: false
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    ...tooltipTitleCallback
+                }
+            });
+
+            const inpatientInjuriesCtx = document.getElementById('inpatientInjuriesChart').getContext('2d');
+            new Chart(inpatientInjuriesCtx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'Injury from accident/aftermath', 
+                        'Motorcycle accidents (driver)', 
+                        'Intoxication / injuring oneself', 
+                        'Being attacked', 
+                        'Accident from other transport'
+                    ].map(label => wrapLabel(label, 25)),
+                    datasets: [{
+                        label: 'Cases per 100,000 people',
+                        data: [420, 291, 71, 67, 42],
+                        backgroundColor: [color1, color2, color3, primaryColor, color4],
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                display: false
+                            }
+                        },
+                         y: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    ...tooltipTitleCallback
+                }
+            });
+
+            const outpatientCtx = document.getElementById('outpatientChart').getContext('2d');
+            new Chart(outpatientCtx, {
+                type: 'bar',
+                data: {
+                    labels: [
+                        'Respiratory', 
+                        'Uncategorized Symptoms', 
+                        'Vascular', 
+                        'Myalgia/Skeletal', 
+                        'Digestive/Mouth'
+                    ].map(label => wrapLabel(label, 16)),
+                    datasets: [{
+                        label: 'Cases per 100,000 people',
+                        data: [498, 337, 336, 290, 258],
+                        backgroundColor: [color1, color2, color3, primaryColor, color4],
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    indexAxis: 'x',
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                display: false
+                            }
+                        },
+                         x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    ...tooltipTitleCallback
+                }
+            });
+
+            const deathCauseCtx = document.getElementById('deathCauseChart').getContext('2d');
+            new Chart(deathCauseCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Unknown Cause', 'Known Cause'],
+                    datasets: [{
+                        data: [30, 70],
+                        backgroundColor: [color2, grayColor],
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    return tooltipItems[0].label;
+                                },
+                                label: function(context) {
+                                    return ` ${context.parsed}%`;
+                                }
+                            }
+                        },
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                boxWidth: 20
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
